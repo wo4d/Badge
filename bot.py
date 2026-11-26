@@ -320,7 +320,7 @@ class TokenModal(ui.Modal, title="🔗 Link Your Token"):
             
             embed = discord.Embed(color=0x00ff00)
             embed.description = (
-                f"✅ **Token Linked & Logged In!**\n\n"
+                f"<:xieron_stolen_emoji_1795706454:1575531807363960994> **Token Linked & Logged In!**\n\n"
                 f"Logged in as **{display_name}**\n\n"
                 f"🎮 Now all game commands will run on **YOUR** account!"
             )
@@ -328,7 +328,7 @@ class TokenModal(ui.Modal, title="🔗 Link Your Token"):
         else:
             embed = discord.Embed(color=0xff0000)
             embed.description = (
-                f"❌ **Token Invalid!**\n\n"
+                f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **Token Invalid!**\n\n"
                 f"The token you provided is invalid or expired.\n"
                 f"Please try again with a valid token."
             )
@@ -347,7 +347,7 @@ class LinkTokenView(ui.View):
         # Check access
         user_id = str(interaction.user.id)
         if interaction.user.id != OWNER_ID and interaction.user.id not in ALLOWED_USERS:
-            await interaction.response.send_message("❌ You don't have access!", ephemeral=True)
+            await interaction.response.send_message("<:xieron_stolen_emoji_1795706687:1575532784817016842> You don't have access!", ephemeral=True)
             return
         await interaction.response.send_modal(TokenModal())
 
@@ -412,11 +412,11 @@ async def on_ready():
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CheckFailure):
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **Access Denied!** You don't have permission."
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **Access Denied!** You don't have permission."
         await ctx.reply(embed=embed)
     elif isinstance(error, commands.MissingRequiredArgument):
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **Missing argument!** Use `{PREFIX}help` for commands."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **Missing argument!** Use `{PREFIX}help` for commands."
         await ctx.reply(embed=embed)
 
 # ========================
