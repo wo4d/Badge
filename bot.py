@@ -427,28 +427,28 @@ async def on_command_error(ctx, error):
 @has_access()
 async def help_cmd(ctx):
     embed = discord.Embed(
-        title="🤖 Commands",
+        title="<<:xieron_stolen_emoji_1795706460:1575531832865333298> All Commands",
         description=f"All commands start with `{PREFIX}`",
         color=0x5865F2
     )
     
     # Account
     embed.add_field(
-        name="📦 Account",
+        name="<:xieron_stolen_emoji_1795706864:1575533524855820380> Account",
         value=(
-            f"`{PREFIX}link` - Link your token via popup (auto-retry login)\n"
+            f"`{PREFIX}link` - Link token (auto-retry login)\n"
             f"`{PREFIX}unlink` - Unlink your token\n"
-            f"`{PREFIX}tokeninfo` - Check linked token info"
+            f"`{PREFIX}tokeninfo` - Token info"
         ),
         inline=False
     )
     
     # Owner Only
     embed.add_field(
-        name="👑 Owner Only",
+        name="<:xieron_stolen_emoji_1795706471:1575531877068964093>r Only",
         value=(
-            f"`{PREFIX}addaccess @user` - Add user\n"
-            f"`{PREFIX}removeaccess @user` - Remove user\n"
+            f"`{PREFIX}addaccess @user` - Add u\n"
+            f"`{PREFIX}removeaccess @user` - Re user\n"
             f"`{PREFIX}listaccess` - All users"
         ),
         inline=False
@@ -456,7 +456,7 @@ async def help_cmd(ctx):
     
     # VC Screenshare
     embed.add_field(
-        name="📹 VC Screenshare (24/7)",
+        name="<a:xieron_stolen_emoji_1795706993:1575534066911023184>C Screenshare (24/7)",
         value=(
             f"`{PREFIX}stream <channel_id>` - Start 24/7 screenshare in VC\n"
             f"`{PREFIX}stopstream` - Stop screenshare"
@@ -466,7 +466,7 @@ async def help_cmd(ctx):
     
     # Games
     embed.add_field(
-        name="🎮 Games (ON YOUR ACCOUNT)",
+        name="<:xieron_stolen_emoji_1795706490:1575531957906051254> Game play larp (ON YOUR ACCOUNT)",
         value=(
             f"`{PREFIX}games` - All games\n"
             f"`{PREFIX}play <game>` - Set playing status\n"
@@ -479,7 +479,7 @@ async def help_cmd(ctx):
     
     # Streaming
     embed.add_field(
-        name="🟣 Streaming",
+        name=<:xieron_stolen_emoji_1795707143:1575534694454399026>ng",
         value=(
             f"`{PREFIX}startstream <game>` - Stream a game\n"
             f"`{PREFIX}stopstream` - Stop streaming"
@@ -489,7 +489,7 @@ async def help_cmd(ctx):
     
     # Utility
     embed.add_field(
-        name="🔧 Utility",
+        name="<a:xieron_stolen_emoji_1795706441:1575531752766832660> Utility",
         value=f"`{PREFIX}ping` - Check latency",
         inline=False
     )
@@ -550,14 +550,14 @@ async def token_cmd(ctx, *, token: str = None):
         
         embed = discord.Embed(color=0x00ff00)
         embed.description = (
-            f"✅ **Token Linked & Logged In!**\n\n"
+            f"<:xieron_stolen_emoji_1795706471:1575531877068964093> **Token Linked & Logged In!**\n\n"
             f"Logged in as **{display_name}**\n\n"
             f"🎮 Now all game commands will run on **YOUR** account!"
         )
         await ctx.send(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **Token Invalid!** Please provide a valid token."
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **Token Invalid!** Please provide a valid token."
         await ctx.send(embed=embed)
 
 @bot.command(name='unlink')
@@ -574,11 +574,11 @@ async def unlink_token(ctx):
         save_json('tokens.json', tokens_db)
         
         embed = discord.Embed(color=0x00ff00)
-        embed.description = "✅ **Token unlinked successfully!**"
+        embed.description = "<a:xieron_stolen_emoji_1795707764:1575537301570855045> **Token unlinked successfully!**"
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **No token linked!**"
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!**"
         await ctx.reply(embed=embed)
 
 @bot.command(name='tokeninfo')
@@ -588,7 +588,7 @@ async def token_info(ctx):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -611,14 +611,14 @@ async def token_info(ctx):
         embed.add_field(name="Username", value=display, inline=True)
         embed.add_field(name="Email", value=email or "N/A", inline=True)
         embed.add_field(name="Phone", value=phone or "N/A", inline=True)
-        embed.add_field(name="2FA", value="✅" if mfa else "❌", inline=True)
-        embed.add_field(name="Verified", value="✅" if verified else "❌", inline=True)
-        embed.add_field(name="Session", value="🟢 Active" if session_active else "🔴 Inactive", inline=True)
+        embed.add_field(name="2FA", value="<:xieron_stolen_emoji_1795706454:1575531807363960994>" if mfa else "<:xieron_stolen_emoji_1795706687:1575532784817016842>", inline=True)
+        embed.add_field(name="Verified", value="<:xieron_stolen_emoji_1795706454:1575531807363960994>" if verified else "<:xieron_stolen_emoji_1795706687:1575532784817016842>", inline=True)
+        embed.add_field(name="Session", value="<a:xieron_stolen_emoji_1795707774:1575537342612111413>e" if session_active else "<a:xieron_stolen_emoji_1795707764:1575537301570855045> Inactive", inline=True)
         
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **Token is no longer valid!** Please re-link."
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **Token is no longer valid!** Please re-link."
         await ctx.reply(embed=embed)
 
 # ========================
@@ -645,7 +645,7 @@ async def games_list(ctx):
 async def play_game(ctx, *, game_name: str = None):
     if game_name is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}play <game_name>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}play <game_name>`"
         await ctx.reply(embed=embed)
         return
     
@@ -653,7 +653,7 @@ async def play_game(ctx, *, game_name: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -672,7 +672,7 @@ async def play_game(ctx, *, game_name: str = None):
         await session.set_game(game_name)
     
     embed = discord.Embed(color=0x00ff00)
-    embed.description = f"🎮 **Now Playing:** `{game_name}`\n\nActivity is running on your account!"
+    embed.description = f"<:xieron_stolen_emoji_1795706490:1575531957906051254> **Now Playing:** `{game_name}`\n\nActivity is running on your account!"
     await ctx.reply(embed=embed)
 
 @bot.command(name='randomgame')
@@ -682,7 +682,7 @@ async def random_game(ctx):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842>**No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -700,7 +700,7 @@ async def random_game(ctx):
         await session.set_game(game_name)
     
     embed = discord.Embed(color=0x00ff00)
-    embed.description = f"🎲 **Random Game Selected:** `{game_name}`\n\n🎮 Now playing on your account!"
+    embed.description = f"<a:xieron_stolen_emoji_1795707602:1575536620290052207> **Random Game Selected:** `{game_name}`\n\n🎮 Now playing on your account!"
     await ctx.reply(embed=embed)
 
 @bot.command(name='stop')
@@ -710,7 +710,7 @@ async def stop_game(ctx):
     
     if user_id not in active_sessions:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **No active session!**"
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **No active session!**"
         await ctx.reply(embed=embed)
         return
     
@@ -718,7 +718,7 @@ async def stop_game(ctx):
     await session.stop_activity()
     
     embed = discord.Embed(color=0x00ff00)
-    embed.description = "⏹️ **Game activity stopped!**"
+    embed.description = "<:xieron_stolen_emoji_1795706454:1575531807363960994> **Game activity stopped!**"
     await ctx.reply(embed=embed)
 
 @bot.command(name='status')
@@ -740,8 +740,8 @@ async def check_status(ctx):
             current_activity = f"{type_name}: {current_activity}"
     
     embed = discord.Embed(title="📊 Status", color=0x5865F2)
-    embed.add_field(name="Token Linked", value="✅" if has_token_linked else "❌", inline=True)
-    embed.add_field(name="Session Active", value="🟢" if session_running else "🔴", inline=True)
+    embed.add_field(name="Token Linked", value="<:xieron_stolen_emoji_1795706454:1575531807363960994>" if has_token_linked else "<:xieron_stolen_emoji_1795706687:1575532784817016842>", inline=True)
+    embed.add_field(name="Session Active", value="<a:xieron_stolen_emoji_1795707774:1575537342612111413>" if session_running else "<a:xieron_stolen_emoji_1795707764:1575537301570855045>", inline=True)
     embed.add_field(name="Current Activity", value=current_activity or "None", inline=False)
     
     await ctx.reply(embed=embed)
@@ -755,7 +755,7 @@ async def check_status(ctx):
 async def start_stream(ctx, *, game_name: str = None):
     if game_name is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}startstream <game_name>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}startstream <game_name>`"
         await ctx.reply(embed=embed)
         return
     
@@ -763,7 +763,7 @@ async def start_stream(ctx, *, game_name: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -779,7 +779,7 @@ async def start_stream(ctx, *, game_name: str = None):
         await session.set_stream(game_name)
     
     embed = discord.Embed(color=0x9146FF)
-    embed.description = f"🟣 **Now Streaming:** `{game_name}`\n\nStreaming activity is running on your account!"
+    embed.description = f"<a:xieron_stolen_emoji_1795707774:1575537342612111413> **Now Streaming:** `{game_name}`\n\nStreaming activity is running on your account!"
     await ctx.reply(embed=embed)
 
 @bot.command(name='stopstream')
@@ -789,7 +789,7 @@ async def stop_stream(ctx):
     
     if user_id not in active_sessions:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **No active session!**"
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **No active session!**"
         await ctx.reply(embed=embed)
         return
     
@@ -797,7 +797,7 @@ async def stop_stream(ctx):
     await session.stop_activity()
     
     embed = discord.Embed(color=0x00ff00)
-    embed.description = "⏹️ **Stream activity stopped!**"
+    embed.description = "<a:xieron_stolen_emoji_1795707764:1575537301570855045> **Stream activity stopped!**"
     await ctx.reply(embed=embed)
 
 # ========================
@@ -810,7 +810,7 @@ async def vc_stream(ctx, channel_id: str = None):
     """VC vich 24/7 screenshare start karo"""
     if channel_id is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}stream <voice_channel_id>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}stream <voice_channel_id>`"
         await ctx.reply(embed=embed)
         return
     
@@ -818,13 +818,13 @@ async def vc_stream(ctx, channel_id: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
     if user_id not in active_sessions or not active_sessions[user_id].running:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **Session not active!** Please re-link your token."
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **Session not active!** Please re-link your token."
         await ctx.reply(embed=embed)
         return
     
@@ -853,11 +853,11 @@ async def vc_stream(ctx, channel_id: str = None):
             await ctx.reply(embed=embed)
         else:
             embed = discord.Embed(color=0xff0000)
-            embed.description = "❌ **WebSocket not connected!** Try re-linking."
+            embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **WebSocket not connected!** Try re-linking."
             await ctx.reply(embed=embed)
     except Exception as e:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **Error:** {str(e)}"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **Error:** {str(e)}"
         await ctx.reply(embed=embed)
 
 # ========================
@@ -869,7 +869,7 @@ async def vc_stream(ctx, channel_id: str = None):
 async def add_access(ctx, member: discord.Member = None):
     if member is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}addaccess @user`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}addaccess @user`"
         await ctx.reply(embed=embed)
         return
     
@@ -879,7 +879,7 @@ async def add_access(ctx, member: discord.Member = None):
         save_json('config.json', config)
         
         embed = discord.Embed(color=0x00ff00)
-        embed.description = f"✅ **{member.mention} has been given access!**"
+        embed.description = f"<:xieron_stolen_emoji_1795706454:1575531807363960994> **{member.mention} has been given access!**"
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xffff00)
@@ -891,7 +891,7 @@ async def add_access(ctx, member: discord.Member = None):
 async def remove_access(ctx, member: discord.Member = None):
     if member is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}removeaccess @user`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}removeaccess @user`"
         await ctx.reply(embed=embed)
         return
     
@@ -907,11 +907,11 @@ async def remove_access(ctx, member: discord.Member = None):
             del active_sessions[user_id]
         
         embed = discord.Embed(color=0x00ff00)
-        embed.description = f"✅ **{member.mention} access removed!**"
+        embed.description = f"<:xieron_stolen_emoji_1795706454:1575531807363960994> **{member.mention} access removed!**"
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **{member.mention} doesn't have access!**"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **{member.mention} doesn't have access!**"
         await ctx.reply(embed=embed)
 
 @bot.command(name='listaccess')
@@ -928,7 +928,7 @@ async def list_access(ctx):
         users_text += f"`{i}.` <@{uid}>\n"
     
     embed = discord.Embed(
-        title="👑 Access List",
+        title="<:xieron_stolen_emoji_1795706471:1575531877068964093> Access List",
         description=users_text,
         color=0x5865F2
     )
@@ -943,7 +943,7 @@ async def list_access(ctx):
 async def ping(ctx):
     latency = round(bot.latency * 1000)
     embed = discord.Embed(color=0x5865F2)
-    embed.description = f"🏓 **Pong!** `{latency}ms`"
+    embed.description = f"<a:xieron_stolen_emoji_1795708165:1575538981976809575> **Pong!** `{latency}ms`"
     await ctx.reply(embed=embed)
 
 # ========================
@@ -955,7 +955,7 @@ async def ping(ctx):
 async def watching(ctx, *, text: str = None):
     if text is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}watching <text>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}watching <text>`"
         await ctx.reply(embed=embed)
         return
     
@@ -963,7 +963,7 @@ async def watching(ctx, *, text: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -991,7 +991,7 @@ async def watching(ctx, *, text: str = None):
         await session._update_presence(activity_data)
     
     embed = discord.Embed(color=0x00ff00)
-    embed.description = f"👀 **Now Watching:** `{text}`"
+    embed.description = f"<:xieron_stolen_emoji_1795708210:1575539169483169792> **Now Watching:** `{text}`"
     await ctx.reply(embed=embed)
 
 @bot.command(name='listening')
@@ -999,7 +999,7 @@ async def watching(ctx, *, text: str = None):
 async def listening(ctx, *, text: str = None):
     if text is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}listening <text>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}listening <text>`"
         await ctx.reply(embed=embed)
         return
     
@@ -1007,7 +1007,7 @@ async def listening(ctx, *, text: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -1043,7 +1043,7 @@ async def listening(ctx, *, text: str = None):
 async def competing(ctx, *, text: str = None):
     if text is None:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ Usage: `{PREFIX}competing <text>`"
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> Usage: `{PREFIX}competing <text>`"
         await ctx.reply(embed=embed)
         return
     
@@ -1051,7 +1051,7 @@ async def competing(ctx, *, text: str = None):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -1096,11 +1096,11 @@ async def disconnect_session(ctx):
         del active_sessions[user_id]
         
         embed = discord.Embed(color=0x00ff00)
-        embed.description = "✅ **Session disconnected!** Token is still saved."
+        embed.description = "<:xieron_stolen_emoji_1795706454:1575531807363960994> **Session disconnected!** Token is still saved."
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **No active session!**"
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **No active session!**"
         await ctx.reply(embed=embed)
 
 @bot.command(name='reconnect')
@@ -1110,7 +1110,7 @@ async def reconnect_session(ctx):
     
     if user_id not in tokens_db:
         embed = discord.Embed(color=0xff0000)
-        embed.description = f"❌ **No token linked!** Use `{PREFIX}link` first."
+        embed.description = f"<:xieron_stolen_emoji_1795706687:1575532784817016842> **No token linked!** Use `{PREFIX}link` first."
         await ctx.reply(embed=embed)
         return
     
@@ -1132,7 +1132,7 @@ async def reconnect_session(ctx):
         await ctx.reply(embed=embed)
     else:
         embed = discord.Embed(color=0xff0000)
-        embed.description = "❌ **Token expired!** Please re-link."
+        embed.description = "<:xieron_stolen_emoji_1795706687:1575532784817016842> **Token expired!** Please re-link."
         await ctx.reply(embed=embed)
 
 # ========================
